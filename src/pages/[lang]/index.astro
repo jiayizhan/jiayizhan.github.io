@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { email, languages, siteUrl, socials, translations } from '../../i18n/translations';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as (typeof languages)[number];
+const t = translations[lang];
+
+// Helps search engines connect this page to you.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Jay Zhan',
+  url: `${siteUrl}/${lang}/`,
+  jobTitle: t.jsonLd.jobTitle,
+  affiliation: { '@type': 'CollegeOrUniversity', name: t.jsonLd.university },
+  email: `mailto:${email}`,
+  sameAs: [socials.github, socials.linkedin],
+};
+---
+
+<BaseLayout lang={lang} {...t.meta}>
+  <div class="page">
+
+    <nav class="top" aria-label={t.nav.ariaLabel}>
+      <a href="#about">{t.nav.about}</a>
+      <a href="#services">{t.nav.services}</a>
+      <a href="#contact">{t.nav.contact}</a>
+      <!-- Future blog: turn this into <a href="/notes/">notes</a> when it exists -->
+      <span class="nav-soon" title={t.nav.soonTitle}>{t.nav.soon}<sup>{t.nav.soonSup}</sup></span>
+      <div class="lang-toggle" aria-label="Language / Lingua">
+        <a class:list={['lang-btn', { active: lang === 'en' }]} href="/en/" hreflang="en"
+          aria-current={lang === 'en' ? 'page' : undefined}>en</a>
+        <span class="lang-sep" aria-hidden="true">/</span>
+        <a class:list={['lang-btn', { active: lang === 'it' }]} href="/it/" hreflang="it"
+          aria-current={lang === 'it' ? 'page' : undefined}>it</a>
+      </div>
+    </nav>
+
+    <!-- ── hero ─────────────────────────────────────────────── -->
+    <header class="section hero">
+      <span class="mlabel h-line"><span class="hl">{t.hero.mlabel}</span></span>
+      <div class="content">
+        <h1 class="h-line">{t.hero.name}</h1>
+        <p class="tagline h-line">{t.hero.tagline}</p>
+        <p class="sub h-line">{t.hero.sub[0]}<br>{t.hero.sub[1]}</p>
+        <p class="status h-line"><span class="dot" aria-hidden="true"></span>
+          <span>{t.hero.status}</span></p>
+      </div>
+    </header>
+
+    <!-- ── about ────────────────────────────────────────────── -->
+    <section class="section" id="about">
+      <span class="mlabel"><span class="hl">{t.about.mlabel}</span></span>
+      <div class="content reveal">
+        <h2>{t.about.heading}</h2>
+        {t.about.paragraphs.map((text) => <p>{text}</p>)}
+        <div class="facts" aria-label={t.about.factsAriaLabel}>
+          {t.about.facts.map((fact) => (
+            <div><b>{fact.label}</b><span>{fact.value}</span></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ── services ─────────────────────────────────────────── -->
+    <section class="section" id="services">
+      <span class="mlabel"><span class="hl">{t.services.mlabel}</span></span>
+      <div class="content reveal">
+        <h2>{t.services.heading}</h2>
+        <p class="muted">{t.services.intro}</p>
+
+        <ul class="services">
+          {t.services.items.map((item) => (
+            <li>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))}
+        </ul>
+
+        <p class="aside-note">{t.services.aside}</p>
+      </div>
+    </section>
+
+    <!-- ── open to offers ───────────────────────────────────── -->
+    <section class="section" id="work">
+      <span class="mlabel"><span class="hl">{t.work.mlabel}</span></span>
+      <div class="content reveal">
+        <h2>{t.work.heading}</h2>
+        {t.work.paragraphs.map((p) => (
+          <p><strong>{p.lead}</strong>{p.text}</p>
+        ))}
+        <a class="cta" href={`mailto:${email}`}><span>{t.work.ctaLabel}</span> {email}</a>
+      </div>
+    </section>
+
+    <!-- ── contact ──────────────────────────────────────────── -->
+    <section class="section" id="contact">
+      <span class="mlabel"><span class="hl">{t.contact.mlabel}</span></span>
+      <div class="content reveal">
+        <h2>{t.contact.heading}</h2>
+        <p class="muted">{t.contact.intro}</p>
+        <dl class="channels">
+          <dt>email</dt>
+          <dd><a href={`mailto:${email}`}>{email}</a></dd>
+          <dt>github</dt>
+          <dd><a href={socials.github} rel="me">{socials.github.replace('https://', '')}</a></dd>
+          <dt>linkedin</dt>
+          <dd><a href={socials.linkedin} rel="me">{socials.linkedin.replace('https://', '')}</a></dd>
+          <!-- Optional: link a downloadable CV
+        <dt>cv</dt> <dd><a href="cv.pdf">download (pdf)</a></dd> -->
+        </dl>
+      </div>
+    </section>
+
+    <footer>
+      <span>{t.footer.copyright} · <span>{t.footer.place}</span></span>
+      <span>{t.footer.note}</span>
+    </footer>
+
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />
+</BaseLayout>

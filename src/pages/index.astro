@@ -1,3 +1,7 @@
+---
+import { siteUrl } from '../i18n/translations';
+---
+
 <!DOCTYPE html>
 <html lang="it">
 
@@ -11,10 +15,10 @@
     content="Studente di Intelligenza Artificiale all'Università di Pavia. AI undergraduate at the University of Pavia.">
 
   <!-- hreflang so Google indexes both language versions and treats /it/ as default -->
-  <link rel="alternate" hreflang="it" href="https://jiayizhan.github.io/it/">
-  <link rel="alternate" hreflang="en" href="https://jiayizhan.github.io/en/">
-  <link rel="alternate" hreflang="x-default" href="https://jiayizhan.github.io/it/">
-  <link rel="canonical" href="https://jiayizhan.github.io/it/">
+  <link rel="alternate" hreflang="it" href={`${siteUrl}/it/`}>
+  <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`}>
+  <link rel="alternate" hreflang="x-default" href={`${siteUrl}/it/`}>
+  <link rel="canonical" href={`${siteUrl}/it/`}>
 
   <!-- No-JS / crawler fallback: land on the Italian default -->
   <meta http-equiv="refresh" content="0; url=/it/">
@@ -22,7 +26,7 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FBFBF9'/%3E%3Cpath d='M0 16h64M0 32h64M0 48h64' stroke='%23E4E9EF' stroke-width='2'/%3E%3Cpath d='M20 0v64' stroke='%23C2402F' stroke-width='5'/%3E%3C/svg%3E">
 
-  <style>
+  <style is:inline>
     html { background: #FBFBF9; }
     body {
       font-family: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -37,7 +41,7 @@
     a { color: #C2402F; }
   </style>
 
-  <script>
+  <script is:inline>
     // Prefer the visitor's browser language: English speakers → /en/, everyone else → /it/ (default).
     (function () {
       var lang = (navigator.language || navigator.userLanguage || "it").toLowerCase();
